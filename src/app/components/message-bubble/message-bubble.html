@@ -1,0 +1,45 @@
+<div
+  class="flex w-full mb-4"
+  [ngClass]="message().role === 'user' ? 'justify-end' : 'justify-start'"
+>
+  <!-- Avatar del bot -->
+  @if (message().role === 'bot') {
+    <div
+      class="w-8 h-8 rounded-full bg-indigo-600 flex items-center justify-center shrink-0 mr-3 mt-1"
+    >
+      <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          stroke-width="2"
+          d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714a2.25 2.25 0 001.357 2.059l.096.038a2.25 2.25 0 002.643-.894l.594-.892a2.25 2.25 0 013.732 0l.594.892a2.25 2.25 0 002.643.894l.096-.038A2.25 2.25 0 0018.75 14.5"
+        />
+      </svg>
+    </div>
+  }
+
+  <!-- Burbuja -->
+  <div
+    [ngClass]="
+      message().role === 'user'
+        ? 'bg-indigo-600 text-white rounded-2xl rounded-tr-sm'
+        : 'bg-gray-800 text-gray-100 rounded-2xl rounded-tl-sm'
+    "
+    class="max-w-[75%] px-4 py-3"
+  >
+    <p class="text-sm leading-relaxed whitespace-pre-wrap">{{ message().content }}</p>
+
+    <p class="text-xs mt-1 opacity-50 text-right">
+      {{ message().timestamp | date: 'HH:mm' }}
+    </p>
+  </div>
+
+  <!-- Avatar del usuario -->
+  @if (message().role === 'user') {
+    <div
+      class="w-8 h-8 rounded-full bg-gray-600 flex items-center justify-center shrink-0 ml-3 mt-1"
+    >
+      <span class="text-xs font-bold text-white">U</span>
+    </div>
+  }
+</div>

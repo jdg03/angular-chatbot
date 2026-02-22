@@ -1,0 +1,39 @@
+<div class="p-4 border-t border-gray-800 bg-gray-950">
+  <div class="max-w-3xl mx-auto">
+    <div
+      class="flex items-end gap-3 bg-gray-900 border border-gray-700 rounded-2xl px-4 py-3 focus-within:border-indigo-500 transition-colors"
+    >
+      <!-- Textarea crece automáticamente -->
+      <textarea
+        [(ngModel)]="text"
+        (keydown)="onKeyDown($event)"
+        [disabled]="isDisabled()"
+        placeholder="Escribe un mensaje... (Recuerda ser lo más específico posible)"
+        rows="1"
+        class="flex-1 bg-transparent text-white placeholder-gray-500 text-sm resize-none focus:outline-none leading-relaxed max-h-40 overflow-y-auto disabled:opacity-50"
+      >
+      </textarea>
+
+      <!-- Botón enviar -->
+      <button
+        (click)="send()"
+        [disabled]="!text().trim() || isDisabled()"
+        [ngClass]="
+          text().trim() && !isDisabled()
+            ? 'bg-indigo-600 hover:bg-indigo-500 text-white'
+            : 'bg-gray-800 text-gray-600 cursor-not-allowed'
+        "
+        class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition-colors"
+      >
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"
+          />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
